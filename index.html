@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Red Hearth Tavern | Premium American Dining</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                red: '#b91c1c',
+                'red-light': '#fef2f2',
+                'red-dark': '#991b1b',
+                cream: '#FDFBF7',
+                'cream-card': '#f1f5f9',
+                gold: '#ca8a04',
+                'gold-light': '#fef9c3',
+                'gold-dark': '#a16207',
+                charcoal: '#0f172a',
+                'charcoal-light': '#1e293b',
+                gray: '#64748b',
+                light: '#f8fafc',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              serif: ['Playfair Display', 'Georgia', 'serif'],
+              display: ['Inter', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .scrollbar-none::-webkit-scrollbar { display: none; }
+      .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+  </head>
+  <body class="bg-brand-cream text-brand-charcoal font-sans selection:bg-brand-red selection:text-white min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300 py-4" id="main-header">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-brand-red flex items-center justify-center text-white font-bold text-lg">H</div>
+          <span class="font-display font-extrabold text-base tracking-tighter text-brand-charcoal">
+            SIZZLE<span class="text-brand-red">&</span>STOKE
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex gap-8 text-xs font-semibold uppercase tracking-widest text-[#64748b]">
+          <a href="#home" class="hover:text-brand-red transition-colors text-brand-red font-bold" id="nav-home">Home</a>
+          <a href="#menu" class="hover:text-brand-red transition-colors" id="nav-menu">Menu</a>
+          <a href="#offers" class="hover:text-brand-red transition-colors" id="nav-offers">Offers</a>
+          <a href="#about" class="hover:text-brand-red transition-colors" id="nav-about">Story</a>
+          <a href="#contact" class="hover:text-brand-red transition-colors" id="nav-contact">Visit</a>
+        </nav>
+
+        <!-- CTAs & Shopping Cart -->
+        <div class="flex items-center gap-3">
+          <!-- Cart Button -->
+          <button onclick="toggleCart(true)" class="relative p-2 rounded-xl bg-brand-light border border-slate-100 hover:bg-slate-100 transition-colors cursor-pointer" aria-label="Open cart">
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-charcoal"></i>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-brand-red text-white text-[10px] font-extrabold w-4.5 h-4.5 rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          
+          <button onclick="openBooking()" class="hidden sm:block px-5 py-2 rounded-full border-2 border-brand-red text-brand-red hover:bg-brand-red-light font-bold text-xs tracking-wider transition-all cursor-pointer">
+            BOOK TABLE
+          </button>
+          <a href="#menu" class="px-5 py-2 rounded-full bg-brand-red text-white hover:bg-brand-red-dark font-bold text-xs tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer">
+            ORDER ONLINE
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-grow">
+      
+      <!-- HERO SECTION (Sleek Interface Style) -->
+      <section id="home" class="relative min-h-[85vh] bg-brand-cream text-brand-charcoal flex items-center justify-center overflow-hidden py-16 border-b border-slate-100">
+        <div class="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-red-100 rounded-full filter blur-[150px] opacity-25 pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[250px] h-[250px] bg-yellow-100 rounded-full filter blur-[100px] opacity-35 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Headline & Metrics column -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-6 text-left">
+              <div class="inline-flex items-center gap-2 bg-yellow-100 text-brand-gold-dark text-[10px] font-bold uppercase tracking-[0.2em] rounded-full px-3 py-1.5">
+                EST. 2018 • AUTHENTIC AMERICAN WOOD-FIRED
+              </div>
+              <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] text-brand-charcoal">
+                America's <br/>
+                <span class="text-brand-red italic">Favorite</span> <br/>
+                Dining Experience
+              </h1>
+              <p class="text-brand-gray text-base sm:text-lg max-w-md leading-relaxed font-light">
+                Fresh ingredients. Amazing taste. Fast service. Ruth's quality meets Roadhouse comfort. Hand-crafted on copper hearths.
+              </p>
+
+              <!-- Metrics Stats -->
+              <div class="grid grid-cols-2 gap-4 w-full max-w-md mt-2">
+                <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                  <div class="text-[10px] font-bold text-brand-gray uppercase tracking-widest mb-1">Average Wait</div>
+                  <div class="text-2xl font-extrabold text-brand-red">12 MINS</div>
+                </div>
+                <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                  <div class="text-[10px] font-bold text-brand-gray uppercase tracking-widest mb-1">Guest Rating</div>
+                  <div class="text-2xl font-extrabold text-brand-gold">4.9 / 5</div>
+                </div>
+              </div>
+
+              <!-- CTAs -->
+              <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mt-4">
+                <a href="#menu" class="group flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-red-dark text-white font-display font-semibold uppercase tracking-wider py-4 px-8 rounded-full text-xs shadow-lg shadow-red-200 transition-all cursor-pointer">
+                  🍔 Order Online Now
+                </a>
+                <button onclick="openBooking()" class="flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brand-charcoal font-display font-semibold uppercase tracking-wider py-4 px-8 rounded-full text-xs border-2 border-brand-charcoal transition-all cursor-pointer">
+                  📅 Book A Table
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Image Frame Section -->
+            <div class="lg:col-span-6 relative flex justify-center w-full">
+              <div class="absolute inset-2 bg-slate-100 rounded-[2.5rem] -rotate-1 scale-102"></div>
+              <div class="relative w-full h-[450px] bg-slate-200 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
+                <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+                <!-- Floating chef special element -->
+                <div class="absolute bottom-6 left-6 p-4 bg-white rounded-2xl shadow-xl flex items-center gap-3.5 text-left">
+                  <div class="w-11 h-11 bg-red-100 rounded-full flex items-center justify-center text-brand-red shrink-0">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <div class="text-[9px] font-bold text-brand-gray uppercase tracking-widest leading-none mb-1">CHEF'S SPECIAL</div>
+                    <div class="text-xs sm:text-sm font-extrabold text-brand-charcoal uppercase tracking-tight">Prime Bone-In Ribeye</div>
+                  </div>
+                </div>
+
+                <!-- Small Direct Table booking widget inside Hero (from Design HTML) -->
+                <div class="absolute top-6 right-6 w-64 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-100/50 hidden sm:block text-left">
+                  <h3 class="text-sm font-bold text-brand-charcoal mb-3 flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-brand-red"></i> Book Table</h3>
+                  <div class="space-y-2">
+                    <input type="text" onclick="openBooking()" readonly class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal cursor-pointer" value="2 Guests">
+                    <input type="text" onclick="openBooking()" readonly class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal cursor-pointer" value="Today, 7:00 PM">
+                    <button onclick="openBooking()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-extrabold text-xs py-2.5 rounded-xl shadow transition-colors uppercase tracking-wider cursor-pointer">
+                      FIND A TABLE
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section class="py-12 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4">
+              <div class="text-brand-red mb-1 flex justify-center"><i data-lucide="flame" class="w-6 h-6"></i></div>
+              <h4 class="font-bold text-sm text-brand-charcoal">100% Hickory Fire</h4>
+              <p class="text-[10px] text-brand-gray mt-1 font-light">Sealed on copper grids at 1800°F</p>
+            </div>
+            <div class="p-4">
+              <div class="text-brand-gold mb-1 flex justify-center"><i data-lucide="clock" class="w-6 h-6"></i></div>
+              <h4 class="font-bold text-sm text-brand-charcoal">12 Minute Curb</h4>
+              <p class="text-[10px] text-brand-gray mt-1 font-light">Light-speed order packaging</p>
+            </div>
+            <div class="p-4">
+              <div class="text-brand-red mb-1 flex justify-center"><i data-lucide="award" class="w-6 h-6"></i></div>
+              <h4 class="font-bold text-sm text-brand-charcoal">28 Day Tender Aged</h4>
+              <p class="text-[10px] text-brand-gray mt-1 font-light">USDA Prime premium hand-cut</p>
+            </div>
+            <div class="p-4">
+              <div class="text-brand-gold mb-1 flex justify-center"><i data-lucide="leaf" class="w-6 h-6"></i></div>
+              <h4 class="font-bold text-sm text-brand-charcoal">Cert. Fresh Organic</h4>
+              <p class="text-[10px] text-brand-gray mt-1 font-light">Local greens from natural farms</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MENU & ORDERING -->
+      <section id="menu" class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Sec Header -->
+          <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span class="text-brand-red text-xs font-semibold tracking-wider uppercase block">Gastronomic Lineup</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight">Browse Original Creations</h2>
+            <p class="text-brand-gray text-xs sm:text-sm font-light">Wood-grilled masterpiece steaks, smash brisket patties, hand-chopped garden salads, and baked-on-site Cheesecakes.</p>
+          </div>
+
+          <!-- Filters Row -->
+          <div class="space-y-6 mb-10 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-left">
+            <!-- Global category slider -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="categories-tabs">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Deep search and dietary checkboxes -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-4 border-t border-slate-100">
+              <!-- Search bar -->
+              <div class="relative flex-grow max-w-md">
+                <input type="text" id="menu-search-input" oninput="handleMenuSearch()" placeholder="Search steaks, burgers, delicious deserts..." class="w-full bg-slate-50 border border-slate-200/50 rounded-xl pl-10 pr-4 py-2.5 text-xs text-brand-charcoal focus:ring-2 focus:ring-brand-red/10 focus:border-brand-red focus:outline-hidden">
+                <div class="absolute left-3 top-3.5 text-slate-400"><i data-lucide="search" class="w-4 h-4"></i></div>
+              </div>
+
+              <!-- Quick Health Badges -->
+              <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-brand-charcoal">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="check-veg" onchange="toggleDietaryFilter('isVegetarian')" class="rounded border-slate-300 text-brand-red focus:ring-brand-red">
+                  <span>Vegetarian 🌱</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="check-spicy" onchange="toggleDietaryFilter('isSpicy')" class="rounded border-slate-300 text-brand-red focus:ring-brand-red">
+                  <span>Spicy 🌶️</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <input type="checkbox" id="check-chef" onchange="toggleDietaryFilter('isChefSpecial')" class="rounded border-slate-300 text-brand-red focus:ring-brand-red">
+                  <span>Chef's Choice 👑</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid">
+            <!-- Dynamic Injection -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LIMITED TIME OFFERS -->
+      <section id="offers" class="py-20 bg-brand-charcoal text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span class="text-brand-gold text-xs font-semibold tracking-wider uppercase block">LIMITED SEATING INVITATIONS</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Active Promo Coupons</h2>
+            <p class="text-neutral-400 text-xs sm:text-sm font-light">Copy these codes to redeem during your checkout or mention them to your table-side server for discount deductions.</p>
+          </div>
+
+          <!-- Offers Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="offers-grid">
+            <!-- Dynamic Injection -->
+          </div>
+
+          <!-- Newsletter signup inside offers -->
+          <div class="mt-16 bg-white/5 border border-white/10 rounded-3xl p-8 max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6" id="newsletter-channel">
+            <div class="text-left space-y-1 max-w-md">
+              <span class="text-brand-gold font-bold text-[10px] tracking-widest uppercase">VIP CLUB RESERVES</span>
+              <h3 class="text-lg font-bold text-white leading-tight">Unlock Fresh 15% Welcome Gift Coupon</h3>
+              <p class="text-neutral-400 text-xs font-light">Receive local secret deals, free birthday cheesecakes, and priority tables.</p>
+            </div>
+            <form id="newsletter-form" onsubmit="handleNewsletter(event)" class="flex w-full md:w-auto shrink-0 relative z-10">
+              <input type="email" required placeholder="Enter active email address..." class="bg-white/10 text-white placeholder-zinc-400 text-xs px-4 py-3 rounded-l-xl focus:outline-hidden border border-white/10 w-full md:w-56">
+              <button type="submit" class="bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-r-xl transition-colors cursor-pointer">
+                Join +
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STORYTELLING (ABOUT) -->
+      <section id="about" class="py-20 bg-brand-cream border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Images visual layouts -->
+            <div class="lg:col-span-5 grid grid-cols-12 gap-4 relative">
+              <div class="absolute -left-6 -bottom-6 w-36 h-36 bg-brand-gold/5 rounded-full filter blur-xl"></div>
+              <div class="col-span-8 rounded-2xl overflow-hidden h-72 shadow">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=500&q=80" alt="Lounge atmosphere" class="w-full h-full object-cover">
+              </div>
+              <div class="col-span-4 rounded-2xl overflow-hidden h-48 self-end -mb-4 border-2 border-brand-cream shadow-md">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=300&q=80" alt="Grilling preparation" class="w-full h-full object-cover">
+              </div>
+              <div class="col-span-12 mt-4 rounded-2xl overflow-hidden h-36 shadow-xs">
+                <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80" alt="Families dining" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <!-- Right block narration -->
+            <div class="lg:col-span-7 text-left space-y-6">
+              <div class="space-y-2">
+                <span class="text-brand-red text-xs font-bold uppercase tracking-wider block">AUTHENTIC CRAFT EXPERIENCE</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-charcoal leading-tight">Born From Flame & Reverence</h2>
+                <div class="w-12 h-1 bg-brand-gold rounded-full"></div>
+              </div>
+
+              <div class="text-brand-gray text-xs sm:text-sm font-light leading-relaxed space-y-4">
+                <p>
+                  Founded in 2018 in the heart of Austin, Texas, <strong class="text-brand-charcoal font-medium">The Red Hearth Tavern</strong> was conceptualized to bridge two beloved worlds: the raw, wood-fired theatricality of traditional Texas steakhouses and the quick hospitality of modern dining.
+                </p>
+                <p>
+                  We believed guests deserve premium-cut luxury without waiting hours. Under the vision of award-winning <strong class="text-brand-charcoal font-medium">Executive Chef Michael Vance</strong>, we engineered our copper hearth fireplace, burning sustainable Texas oak, hickory, and mesquite hardwoods.
+                </p>
+                <p>
+                  From our signature 16oz dry-aged ribeye on cast iron, to our hand-made Sweetgreen-style Harvest organic salads and cheesecakes baked from scratch on site daily, we never compromise.
+                </p>
+              </div>
+
+              <!-- Badges layout details -->
+              <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100">
+                <div>
+                  <h4 class="font-extrabold text-sm text-brand-charcoal">6+ Years</h4>
+                  <p class="text-[9px] text-brand-gray">Serving Austin families seared excellence</p>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-sm text-brand-charcoal">Hearth Core</h4>
+                  <p class="text-[9px] text-brand-gray">Authentic cookery over charcoal embers</p>
+                </div>
+                <div>
+                  <h4 class="font-extrabold text-sm text-brand-charcoal">Family Run</h4>
+                  <p class="text-[9px] text-brand-gray">Devoted daily guest hospitality standard</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS SLIDER -->
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span class="text-brand-red text-xs font-semibold uppercase tracking-wider block">VALUED GUEST SENTIMENT</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-brand-charcoal tracking-tight">Loved By Austin Foodies</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center text-left">
+            <!-- Google Aggregate Box -->
+            <div class="lg:col-span-4 bg-brand-cream border border-slate-150 p-6 rounded-3xl space-y-4">
+              <div>
+                <span class="text-[9px] font-bold text-brand-gray uppercase tracking-widest block">GOOGLE REVIEWS PLATFORM</span>
+                <div class="flex items-center gap-1 mt-1">
+                  <h3 class="text-3xl font-extrabold text-brand-charcoal">4.9</h3>
+                  <span class="text-xs text-brand-gray">/ 5.0 rating Score</span>
+                </div>
+              </div>
+              <div class="text-brand-gold flex gap-1">
+                <i data-lucide="star" class="w-4 h-4 fill-brand-gold"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-brand-gold"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-brand-gold"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-brand-gold"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-brand-gold"></i>
+              </div>
+              <p class="text-[11px] text-brand-gray leading-relaxed">Aggregated from over <strong class="text-brand-charcoal">1,240 verified check-ins</strong>. Rated best local roadhouse lounge hybrid in Austin.</p>
+            </div>
+
+            <!-- Active slide carousel -->
+            <div class="lg:col-span-8 flex flex-col justify-between min-h-[14rem]" id="reviews-slider-box">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GALLERY MASONRY -->
+      <section class="py-20 bg-brand-cream border-t border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 text-left">
+            <div class="max-w-md space-y-2">
+              <span class="text-brand-red text-xs font-semibold uppercase tracking-wider block">VISUAL CHRONICLES</span>
+              <h2 class="text-3xl font-bold text-brand-charcoal">Atmosphere & Cooking</h2>
+            </div>
+
+            <!-- Tabs row -->
+            <div class="flex flex-wrap items-center gap-1.5" id="gallery-tabs">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Grid Masonry -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+            <!-- Rendered via JS -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT & MAP SECTION -->
+      <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
+            
+            <!-- Left Info column -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="space-y-2">
+                <span class="text-brand-red text-xs font-bold uppercase tracking-wider block">LOCATE THE FIRES</span>
+                <h2 class="text-3xl font-bold text-brand-charcoal">Join Us Tonight</h2>
+                <p class="text-brand-gray text-xs sm:text-sm font-light">Free valet parking available. Tables inside and smoking fireplace lounges.</p>
+              </div>
+
+              <!-- Live Badge Info -->
+              <div class="p-4 bg-green-50 text-green-800 border border-green-100 rounded-2xl flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping shrink-0"></span>
+                <div class="text-xs">
+                  <strong class="font-bold uppercase tracking-wider block text-[10px]">CURRENT FIRE STATUS</strong>
+                  <span class="font-light text-neutral-600">The hickory hearth coal furnaces are ignited. Active seating ongoing!</span>
+                </div>
+              </div>
+
+              <!-- Direct Coordinates cards -->
+              <div class="bg-brand-cream border border-slate-200/50 p-5 rounded-2xl space-y-4 text-xs shadow-sm">
+                <div class="flex gap-3 items-start">
+                  <div class="p-2 bg-white rounded-xl text-brand-red border border-slate-100 shadow-3xs"><i data-lucide="phone" class="w-4 h-4"></i></div>
+                  <div>
+                    <span class="text-[9px] text-brand-gray uppercase font-bold block">Hotline Reservation</span>
+                    <a href="tel:18005554029" class="font-bold text-sm text-brand-charcoal hover:text-brand-red hover:underline">(800) 555-4029</a>
+                  </div>
+                </div>
+                <div class="flex gap-3 items-start">
+                  <div class="p-2 bg-white rounded-xl text-brand-gold border border-slate-100 shadow-3xs"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+                  <div>
+                    <span class="text-[9px] text-brand-gray uppercase font-bold block">Physical Address</span>
+                    <p class="font-bold text-brand-charcoal leading-tight">100 Copper Hearth Way, Austin, TX 78701</p>
+                    <a href="https://maps.google.com/?q=100+Copper+Hearth+Way,+Austin,+TX+78701" target="_blank" class="text-brand-gold font-bold uppercase text-[9px] tracking-wider mt-1 hover:underline inline-flex items-center gap-0.5">NAVIGATE SITE <i data-lucide="external-link" class="w-2.5 h-2.5"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Opening timings table -->
+              <div class="bg-brand-cream border border-slate-200/50 p-5 rounded-2xl text-xs space-y-3">
+                <h4 class="font-bold text-brand-charcoal uppercase tracking-wider border-b border-slate-200 pb-1.5 flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-brand-gold"></i> Seating Hours</h4>
+                <div class="space-y-1.5 font-light">
+                  <div class="flex justify-between"><span>Mon - Thu</span><span class="font-bold font-mono">11:00 AM - 10:00 PM</span></div>
+                  <div class="flex justify-between"><span>Fri - Sat</span><span class="font-bold font-mono">11:00 AM - 11:30 PM</span></div>
+                  <div class="flex justify-between"><span>Sunday</span><span class="font-bold font-mono">10:00 AM - 9:00 PM</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Vector Styled Map Mock -->
+            <div class="lg:col-span-7 w-full">
+              <div class="bg-brand-cream border border-slate-200/50 rounded-2xl overflow-hidden shadow-md h-[400px] flex flex-col justify-between relative">
+                
+                <!-- Map representation container -->
+                <div class="absolute inset-0 z-0 bg-[#eef0eb] overflow-hidden flex items-center justify-center">
+                  <!-- Street lines and parks representation -->
+                  <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:14px_14px]"></div>
+                  <!-- Diagonal road mock lines -->
+                  <div class="absolute top-[20%] left-0 right-0 h-4 bg-white/80 -rotate-12"></div>
+                  <div class="absolute bottom-[30%] left-0 right-0 h-5 bg-white/80 rotate-45"></div>
+                  <div class="absolute top-0 bottom-0 left-[40%] w-6 bg-white/80 rotate-12"></div>
+                  
+                  <!-- River visual water body -->
+                  <div class="absolute bottom-0 left-0 right-0 h-24 bg-[#b2dfde]/60 -rotate-3 flex items-center justify-center">
+                    <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-[#2d6263]/50">Colorado River Basin</span>
+                  </div>
+
+                  <!-- Marker -->
+                  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                    <div class="absolute w-12 h-12 bg-red-500 rounded-full animate-ping opacity-20 -top-3"></div>
+                    <div class="bg-brand-charcoal text-white text-[10px] py-1 px-2.5 rounded-lg border border-white/10 flex items-center gap-1 shadow-md mb-2 relative z-10 font-bold">
+                      <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                      THE RED HEARTH
+                    </div>
+                    <div class="w-5 h-5 rounded-full bg-brand-red border-2 border-white shadow flex items-center justify-center relative z-10">
+                      <div class="w-1.5 h-1.5 rounded-full bg-brand-gold"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Map footer ribbon panel controls -->
+                <div class="p-3 bg-white border-t border-slate-100 flex justify-between items-center z-10 relative mt-auto font-sans text-[10px] sm:text-xs">
+                  <div>
+                    <h5 class="font-bold text-brand-charcoal">Downtown Austin Austin Core</h5>
+                    <p class="text-brand-gray text-[10px]">Free Valet Lot & Charging Ports Available</p>
+                  </div>
+                  <a href="https://maps.google.com/?q=100+Copper+Hearth+Way,+Austin,+TX+78701" target="_blank" class="bg-brand-charcoal text-white text-[10px] font-bold uppercase px-3.5 py-2 rounded-lg inline-flex items-center gap-1 mt-0">
+                    NAVIGATE <i data-lucide="external-link" class="w-3 h-3 text-brand-gold"></i>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-charcoal text-neutral-300 pt-12 pb-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-white/5 pb-10 text-xs">
+          
+          <!-- Col 1 -->
+          <div class="space-y-4">
+            <h3 class="text-white font-extrabold text-sm tracking-tight flex items-center gap-1">
+              <span class="text-brand-red">THE RED</span> HEARTH
+            </h3>
+            <p class="text-neutral-400 font-light leading-relaxed">
+              Combining hickory-burned steaks, smashed custom-blend beef burgers, fresh garden greens, and gorgeous Cheesecakes in Austin, Texas.
+            </p>
+          </div>
+
+          <!-- Col 2 -->
+          <div class="space-y-3">
+            <h4 class="text-white font-semibold uppercase tracking-wider">Navigation</h4>
+            <ul class="space-y-2 text-neutral-400 font-light">
+              <li><a href="#home" class="hover:text-brand-gold">Home Screen</a></li>
+              <li><a href="#menu" class="hover:text-brand-gold">Order Menu</a></li>
+              <li><a href="#offers" class="hover:text-brand-gold">Mailing List</a></li>
+              <li><a href="#about" class="hover:text-brand-gold">Our Legacy Story</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3 -->
+          <div class="space-y-3">
+            <h4 class="text-white font-semibold uppercase tracking-wider">Culinary categories</h4>
+            <ul class="space-y-2 text-neutral-400 font-light">
+              <li><a href="#menu" class="hover:text-brand-gold">Wood-Fired Ribeyes</a></li>
+              <li><a href="#menu" class="hover:text-brand-gold">Tavern Smash Burgers</a></li>
+              <li><a href="#menu" class="hover:text-brand-gold">Sweetgreen Salads</a></li>
+              <li><a href="#menu" class="hover:text-brand-gold">Gourmet cheesecakes</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4 -->
+          <div class="space-y-3">
+            <h4 class="text-white font-semibold uppercase tracking-wider">Contact</h4>
+            <p class="text-neutral-400 leading-normal font-light">
+              📍 100 Copper Hearth Way, Austin, TX <br/>
+              📞 (800) 555-4029
+            </p>
+          </div>
+
+        </div>
+
+        <div class="pt-6 flex flex-col md:flex-row justify-between items-center text-[10px] text-neutral-500 gap-4">
+          <p>&copy; 2026 The Red Hearth Tavern. All rights reserved. Pure Static GitHub-ready deployment build.</p>
+          <div class="flex gap-4">
+            <span>🔥 Rated 4.9 on Google Reviews</span>
+            <span>⭐ Award-Winning Lounge Selection</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- MODAL: ORDER DETAILS / ADD TO CART MODIFIER -->
+    <div id="details-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/80 backdrop-blur-xs hidden">
+      <div class="relative bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl border border-slate-100 flex flex-col justify-between text-left">
+        <!-- Close Button -->
+        <button onclick="closeDetails()" class="absolute top-4 right-4 p-2 bg-white/85 rounded-full border border-slate-100 text-brand-charcoal shadow-sm hover:bg-slate-100 cursor-pointer z-10"><i data-lucide="x" class="w-4 h-4"></i></button>
+        
+        <!-- Showcase cover -->
+        <div class="h-44 w-full bg-slate-100 relative">
+          <img id="detail-img" src="" alt="Selected Dish" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5 text-white">
+            <span id="detail-category" class="bg-brand-gold text-white text-[8px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-md self-start mb-1 block w-fit">CATEGORY</span>
+            <h3 id="detail-title" class="font-display font-extrabold text-xl leading-tight">Dish Name Header</h3>
+          </div>
+        </div>
+
+        <div class="p-6 space-y-4 max-h-[50vh] overflow-y-auto">
+          <div class="flex justify-between items-center">
+            <span id="detail-price" class="text-lg font-bold text-brand-red font-mono">$0.00</span>
+            <div class="flex items-center gap-1 text-slate-400 text-xs">
+              <span>🔥 <strong id="detail-calories" class="text-brand-charcoal">0</strong> Cal</span>
+              <span class="text-slate-300">|</span>
+              <span>⚡ Ready in <strong id="detail-prep" class="text-brand-charcoal">0 mins</strong></span>
+            </div>
+          </div>
+
+          <p id="detail-desc" class="text-xs text-[#64748b] leading-relaxed font-light">Description of the delicious item goes here in dynamic terms.</p>
+
+          <!-- Choices structure -->
+          <div class="space-y-2 border-t border-slate-100 pt-3" id="cook-temp-box">
+            <h4 class="text-[10px] font-bold text-[#64748b] uppercase tracking-wider">Required: Seafare temperature</h4>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <label class="p-2 border rounded-xl border-slate-200 cursor-pointer text-center block" id="cook-rare">
+                <input type="radio" name="cook-temp" value="Rare" class="hidden">Rare
+              </label>
+              <label class="p-2 border rounded-xl border-brand-red bg-brand-red-light text-brand-red cursor-pointer text-center block" id="cook-mrare">
+                <input type="radio" name="cook-temp" value="Medium Rare" checked class="hidden">Med Rare
+              </label>
+              <label class="p-2 border rounded-xl border-slate-200 cursor-pointer text-center block" id="cook-well">
+                <input type="radio" name="cook-temp" value="Well Done" class="hidden">Well Done
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <h4 class="text-[10px] font-semibold text-[#64748b] uppercase tracking-wider">Special Chef Notes</h4>
+            <textarea id="detail-instructions" placeholder="No onions, extra sauce, well-toasted bread, gluten-free prep request..." class="w-full bg-slate-50 border border-slate-250/20 rounded-xl p-3 text-xs focus:ring-1 focus:ring-brand-red focus:outline-hidden min-h-[4.5rem]"></textarea>
+          </div>
+        </div>
+
+        <div class="p-5 border-t border-slate-100 bg-[#f8fafc]/95 flex items-center justify-between gap-4">
+          <!-- Quantity custom buttons -->
+          <div class="flex items-center border border-slate-200 bg-white rounded-xl overflow-hidden shadow-xs">
+            <button onclick="changeDetailQty(-1)" class="p-2 px-3 hover:bg-slate-50 text-slate-500 transition-colors font-extrabold text-xs cursor-pointer">-</button>
+            <span id="detail-qty" class="px-3 font-semibold text-xs text-brand-charcoal min-w-[1.5rem] text-center">1</span>
+            <button onclick="changeDetailQty(1)" class="p-2 px-3 hover:bg-slate-50 text-slate-500 transition-colors font-extrabold text-xs cursor-pointer">+</button>
+          </div>
+
+          <button onclick="addCurrentItemToCart()" class="flex-grow py-3 rounded-xl bg-brand-red hover:bg-brand-red-dark text-white font-extrabold text-xs tracking-wider uppercase shadow-md transition-colors cursor-pointer text-center">
+            ADD TO ORDER LIST
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SLIDEOUT CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 flex justify-end bg-brand-charcoal/80 backdrop-blur-xs hidden">
+      <div onclick="toggleCart(false)" class="absolute inset-0 cursor-pointer"></div>
+      
+      <div class="relative bg-white h-full w-full max-w-md shadow-2xl flex flex-col justify-between text-left relative z-10 transition-transform duration-300">
+        <!-- Close trigger -->
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-brand-charcoal flex items-center gap-2">
+            <i data-lucide="shopping-basket" class="text-brand-red w-5 h-5"></i> Active Order Drawer
+          </h3>
+          <button onclick="toggleCart(false)" class="p-2 bg-slate-50 border border-slate-100 rounded-xl text-brand-charcoal hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <!-- Items Area -->
+        <div class="flex-grow overflow-y-auto p-4 space-y-4" id="cart-items-container">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- promo codes & checkout block -->
+        <div class="p-5 border-t border-slate-150 bg-brand-light/95 space-y-4">
+          <!-- Coupon application code -->
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-brand-gray uppercase tracking-wider block">Redeem promotional discount</label>
+            <div class="flex gap-2">
+              <input type="text" id="promo-code-input" placeholder="e.g. HAPPYHOUR25..." class="flex-grow bg-white border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal uppercase focus:ring-1 focus:ring-brand-red focus:outline-hidden">
+              <button onclick="applyPromoCode()" class="px-4 bg-brand-charcoal hover:bg-brand-charcoal-light text-white font-bold text-xs rounded-xl transition-colors cursor-pointer">Apply</button>
+            </div>
+            <div id="promo-status" class="text-[10px] font-bold text-right hidden"></div>
+          </div>
+
+          <!-- Checkout Math Details -->
+          <div class="space-y-1.5 border-t border-slate-200/70 pt-3 text-xs leading-none">
+            <div class="flex justify-between text-brand-gray"><span>Subtotal:</span><span id="cart-math-sub">$0.00</span></div>
+            <div class="flex justify-between text-brand-gray" id="cart-math-discount-row"><span>Promo Code Discount:</span><span id="cart-math-disc" class="text-brand-red">-$0.00</span></div>
+            <div class="flex justify-between text-brand-gray"><span>State taxes (8.25%):</span><span id="cart-math-tax">$0.00</span></div>
+            <div class="flex justify-between text-brand-gray"><span>Convenience Packaging Fee:</span><span id="cart-math-fee">$2.50</span></div>
+            <div class="flex justify-between text-brand-charcoal font-extrabold text-sm border-t border-slate-200/70 pt-2.5">
+              <span>Overall Total:</span>
+              <span id="cart-math-total">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Checkout confirmation action -->
+          <div class="space-y-2 pt-2">
+            <!-- Mode selection selection -->
+            <div class="grid grid-cols-2 gap-1.5 text-center text-[10px] font-semibold text-brand-charcoal">
+              <label class="p-1.5 border rounded-lg border-brand-red bg-brand-red-light text-brand-red cursor-pointer block">
+                <input type="radio" name="order-mode" value="Curbside" checked class="hidden"> 🚗 Curb Pickup
+              </label>
+              <label class="p-1.5 border rounded-lg border-slate-200 cursor-pointer block">
+                <input type="radio" name="order-mode" value="Delivery" class="hidden"> 🛵 Home Delivery
+              </label>
+            </div>
+
+            <button onclick="processCheckout()" id="checkout-button" class="w-full py-3.5 bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md cursor-pointer text-center">
+              PLACE VERIFIED SECURE ORDER
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- MODAL: BOOKING SYSTEM RESERVATION -->
+    <div id="booking-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/80 backdrop-blur-xs hidden">
+      <div class="relative bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl border border-slate-100 flex flex-col justify-between text-left">
+        <button onclick="closeBooking()" class="absolute top-4 right-4 p-2 bg-white/85 rounded-full border border-slate-100 text-brand-charcoal shadow-sm hover:bg-slate-100 cursor-pointer z-10"><i data-lucide="x" class="w-4 h-4"></i></button>
+
+        <div class="h-36 w-full bg-slate-900 relative flex items-center justify-center overflow-hidden">
+          <div class="absolute inset-0 opacity-15 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-red-dark to-brand-charcoal opacity-90"></div>
+          <div class="relative text-center text-white p-4">
+            <span class="text-[9px] font-bold text-brand-gold uppercase tracking-[0.2em] block mb-1">VIP COPPER HEARTH EXPERIENCE</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl">Reserve Table At Sizzle & Stoke</h3>
+          </div>
+        </div>
+
+        <form id="booking-form" onsubmit="submitBooking(event)" class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+          
+          <!-- Seating options layout -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="space-y-1">
+              <label class="text-[9px] font-bold text-brand-gray uppercase">Guest headcount</label>
+              <select name="guests" required class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-2.5 py-2 text-xs text-brand-charcoal font-medium">
+                <option value="2 Guests">2 Guests</option>
+                <option value="4 Guests">4 Guests</option>
+                <option value="6 Guests" selected>6 Guests</option>
+                <option value="8 Guests">8+ Guests VIP Suite</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[9px] font-bold text-brand-gray uppercase">Dining Date</label>
+              <input type="date" name="date" required value="2026-06-10" class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-2.5 py-1.5 text-xs text-brand-charcoal">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[9px] font-bold text-brand-gray uppercase">Seating Slot</label>
+              <select name="time" required class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-2.5 py-2 text-xs text-brand-charcoal font-medium">
+                <option value="5:00 PM">5:00 PM</option>
+                <option value="6:00 PM">6:00 PM</option>
+                <option value="7:00 PM" selected>7:00 PM</option>
+                <option value="8:30 PM">8:30 PM</option>
+                <option value="9:45 PM">9:45 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Personal Contacts details -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[9px] font-bold text-brand-gray uppercase">Full Name</label>
+                <input type="text" name="name" required placeholder="Alex Thompson" class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal">
+              </div>
+              <div class="space-y-1">
+                <label class="text-[9px] font-bold text-brand-gray uppercase">Telephone</label>
+                <input type="tel" name="phone" required placeholder="(512) 555-0982" class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal">
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[9px] font-bold text-brand-gray uppercase">Email Correspondence</label>
+              <input type="email" name="email" required placeholder="hospitality.guest@example.com" class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[9px] font-bold text-brand-gray uppercase">Occasion & Allergen Warnings</label>
+              <input type="text" name="notes" placeholder="Anniversary event / Wheelchair table access request / Peanut free..." class="w-full bg-slate-50 border border-slate-200/50 rounded-xl px-3 py-2 text-xs text-brand-charcoal">
+            </div>
+          </div>
+
+          <!-- Checkbox constraints -->
+          <div class="pt-2">
+            <label class="flex items-start gap-2 cursor-pointer select-none">
+              <input type="checkbox" required checked class="rounded border-slate-350 text-brand-red focus:ring-brand-red mt-0.5">
+              <span class="text-[10px] text-brand-gray font-light">I authorize Sizzle & Stoke guest services to send holding texts and secure my seating capacity. Instant ticket receipt will print upon click.</span>
+            </label>
+          </div>
+
+          <!-- Action block button -->
+          <button type="submit" class="w-full py-3.5 bg-brand-red hover:bg-brand-red-dark text-white font-extrabold text-xs tracking-widest uppercase rounded-xl shadow-md transition-colors cursor-pointer text-center">
+            GENERATE VERIFIED SEATING TICKET
+          </button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- LIGHTBOX MODAL (PHOTO HIGHLIGHTS) -->
+    <div id="lightbox" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-charcoal/95 hidden">
+      <button onclick="toggleLightbox(null)" class="absolute top-6 right-6 p-2 bg-white/10 rounded-full text-white hover:bg-white hover:text-brand-charcoal cursor-pointer z-10"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="max-w-4xl w-full max-h-[80vh] flex items-center justify-center relative">
+        <img id="lightbox-img" src="" alt="Expanded View" class="max-h-[80vh] w-auto max-w-full object-contain rounded-lg">
+      </div>
+    </div>
+
+
+    <!-- NOTIFICATION POPUP PANEL TOASTS -->
+    <div id="notification-toast" class="fixed bottom-6 left-6 z-50 bg-brand-charcoal text-white text-xs px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+      <span class="p-1 rounded-lg bg-white/5 text-brand-gold"><i data-lucide="bell" class="w-4 h-4"></i></span>
+      <span id="notification-toast-msg" class="font-medium font-mono leading-none">Toast Message Content</span>
+    </div>
+
+
+    <!-- DYNAMIC CORE ENGINE JAVASCRIPT -->
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      // --- DATA REPOSITORIES ---
+      const MENU_ITEMS = [
+        {
+          id: 'st-01',
+          name: 'Red Hearth Ribeye (16oz)',
+          description: 'USDA Prime dry-aged 28 days, heavily marbled, seared at 1800°F on cast iron, basted in brown-butter garlic.',
+          price: 49.99,
+          category: 'Steak',
+          rating: 4.9,
+          image: 'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80',
+          tags: { isChefSpecial: true, isPopular: true },
+          calories: 1100,
+          prepTime: '20-25 min'
+        },
+        {
+          id: 'st-02',
+          name: 'Garlic-Herb Filet Mignon (8oz)',
+          description: 'Tender center-cut tenderloin, wrapped in smoked bacon, with high-gourmet premium herb butter.',
+          price: 44.99,
+          category: 'Steak',
+          rating: 4.8,
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+          tags: { isPopular: true },
+          calories: 780,
+          prepTime: '15-20 min'
+        },
+        {
+          id: 'bg-01',
+          name: 'The Red Tavern Smash',
+          description: 'Double beef brisket patties, melted American cheese, caramelized sweet onions, secret Tavern Sauce, brioche potato bun.',
+          price: 14.49,
+          category: 'Burgers',
+          rating: 4.8,
+          image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+          tags: { isPopular: true },
+          calories: 820,
+          prepTime: '10-12 min'
+        },
+        {
+          id: 'bg-02',
+          name: 'High-West Truffle Burger',
+          description: 'Single premium wagyu, roasted chanterelle mushrooms, Swiss gruyere, white truffle oil mayonnaise.',
+          price: 18.99,
+          category: 'Burgers',
+          rating: 4.7,
+          image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80',
+          tags: { isChefSpecial: true },
+          calories: 910,
+          prepTime: '12-15 min'
+        },
+        {
+          id: 'sl-01',
+          name: 'Harvest Organic Greens Bowl',
+          description: 'Fresh organic baby spinach, roasted sweet potato chunks, Honeycrisp apples, candied pecans, French goat cheese.',
+          price: 13.99,
+          category: 'Salads',
+          rating: 4.7,
+          image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
+          tags: { isVegetarian: true, isPopular: true },
+          calories: 450,
+          prepTime: '6-8 min'
+        },
+        {
+          id: 'sl-02',
+          name: 'Spicy Avocado Lime Crunch',
+          description: 'Romaine head, organic red cabbage, grilled chicken, hand-smashed avocado, crisp crunch tortilla chips, spicy lime dressing.',
+          price: 14.99,
+          category: 'Salads',
+          rating: 4.6,
+          image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
+          tags: { isSpicy: true },
+          calories: 520,
+          prepTime: '8-10 min'
+        },
+        {
+          id: 'pz-01',
+          name: 'Spicy Soppressata & Hot Honey',
+          description: 'Sourdough wood-fired crust, San Marzano tomato paste, premium buffalo mozzarella, spicy Calabria soppressata, chili honey drizzle.',
+          price: 17.99,
+          category: 'Pizza',
+          rating: 4.9,
+          image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
+          tags: { isSpicy: true, isPopular: true },
+          calories: 920,
+          prepTime: '12-15 min'
+        },
+        {
+          id: 'ps-02',
+          name: 'Wild Boar Ragu Pappardelle',
+          description: 'Elegant braised wild boar ragu, San Marzano, fresh rosemary, cracked pepper, 36-month aged Parmigiano.',
+          price: 26.99,
+          category: 'Pasta',
+          rating: 4.9,
+          image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80',
+          tags: { isChefSpecial: true },
+          calories: 960,
+          prepTime: '15-20 min'
+        },
+        {
+          id: 'ds-01',
+          name: 'Strawberry Glazed Cheesecake',
+          description: 'Rich ultra-creamy Graham crust cake, vanilla pods, fresh mountain strawberries, glazed Chantilly cream.',
+          price: 9.99,
+          category: 'Desserts',
+          rating: 4.9,
+          image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80',
+          tags: { isVegetarian: true, isPopular: true },
+          calories: 680,
+          prepTime: '5 min'
+        },
+        {
+          id: 'ds-02',
+          name: 'Molten Lava Chocolate Cake',
+          description: 'Intense private Belgian dark chocolate cake, warm flowing fudge core, organic vanilla bean ice cream scoop.',
+          price: 11.49,
+          category: 'Desserts',
+          rating: 4.8,
+          image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80',
+          tags: { isVegetarian: true, isChefSpecial: true },
+          calories: 740,
+          prepTime: '10 min'
+        },
+        {
+          id: 'dk-01',
+          name: 'Rosemary Smoked Lemonade',
+          description: 'Cold-pressed lemon juice, organic agave nectar, infused with slow charred smoky rosemary.',
+          price: 5.99,
+          category: 'Drinks',
+          rating: 4.6,
+          image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+          tags: { isVegetarian: true, isPopular: true },
+          calories: 140,
+          prepTime: '3 min'
+        }
+      ];
+
+      const SPECIAL_OFFERS = [
+        {
+          id: 'off-01',
+          title: 'Happy Hour Golden Lounge',
+          description: 'Elevate weekdays. Get 25% off all hand-crafted drinks, custom appetizers, and pizzas.',
+          discount: '25% OFF DRINKS & APPETIZERS',
+          code: 'HAPPYHOUR25',
+          badge: 'MON - FRI, 4PM - 7PM',
+          bgImage: 'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'off-02',
+          title: 'American Steak Out Date Night',
+          description: 'Enjoy two premium steaks, one shared harvest salad, and any delicious custom dessert combo.',
+          discount: 'DATE NIGHT SPECIAL $79',
+          code: 'STEAKOUT79',
+          badge: 'EVERY SUNDAY EXCLUSIVE',
+          bgImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'off-03',
+          title: 'Family Feast Pack Offer',
+          description: 'Two premium burgers, one large sourdough pizza, one massive custom salad, and fries.',
+          discount: '20% OFF FAMILY COMBO',
+          code: 'FAMILYFEAST',
+          badge: 'WEEKENDS UNIFIED SLOTS',
+          bgImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80'
+        }
+      ];
+
+      const CUSTOMER_REVIEWS = [
+        {
+          id: 'rev-01',
+          author: 'Alexander Thompson',
+          rating: 5,
+          text: 'The Red Hearth Ribeye is a masterpiece of smoke. Seared to a perfect salty crunch on the edges and so unbelievably tender on the inside.',
+          date: '2 weeks ago',
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80',
+          city: 'Austin, TX',
+          dishName: 'Red Hearth Ribeye (16oz)'
+        },
+        {
+          id: 'rev-02',
+          author: 'Sophia Vance',
+          rating: 5,
+          text: 'Obsessed with the organic Greens bowl and the Strawberry Cheesecake. Quick 12 mins package collection.',
+          date: '1 week ago',
+          avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80',
+          city: 'Palo Alto, CA',
+          dishName: 'Harvest Organic Greens Bowl'
+        },
+        {
+          id: 'rev-03',
+          author: 'Marcus Brody',
+          rating: 5,
+          text: 'The Smash Burger here easily beats any custom hamburger shop. Reserved our seats in under 30 seconds on the digital app.',
+          date: '4 days ago',
+          avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=80',
+          city: 'Austin, TX',
+          dishName: 'The Red Tavern Smash'
+        }
+      ];
+
+      const GALLERY_ITEMS = [
+        { id: 'g-1', title: 'Copper Hearth Flame', category: 'Interior', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80' },
+        { id: 'g-2', title: 'Sizzling Premium steak', category: 'Food', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80' },
+        { id: 'g-3', title: 'Plating wood-grilled steaks', category: 'Chef', image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80' },
+        { id: 'g-4', title: 'Comfy leather lounge chairs', category: 'Interior', image: 'https://images.unsplash.com/photo-1485686531765-ba63b07845a7?auto=format&fit=crop&w=600&q=80' },
+        { id: 'g-5', title: 'Sourdough wood-fired pizzas', category: 'Food', image: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80' },
+        { id: 'g-6', title: 'Live acoustic music nights', category: 'Events', image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80' }
+      ];
+
+
+      // --- GLOBAL APP STATE ---
+      let cart = [];
+      let activeCategory = 'All';
+      let activeGalleryCat = 'All';
+      let menuSearch = '';
+      let healthFilters = { isVegetarian: false, isSpicy: false, isChefSpecial: false };
+
+      let currentDetailItem = null;
+      let currentDetailQty = 1;
+
+      let activeReviewIdx = 0;
+      let appliedPromo = null; // code, percent
+
+      // --- INITIALIZE ENTRYPOINT ---
+      window.addEventListener('DOMContentLoaded', () => {
+        // Load localStorage Cache
+        try {
+          const cached = localStorage.getItem('red_hearth_static_cart');
+          if (cached) {
+            cart = JSON.parse(cached);
+          }
+        } catch(e) { }
+
+        renderCartBadge();
+        renderCategories();
+        renderMenuGrid();
+        renderOffers();
+        renderReviews();
+        renderGalleryTabs();
+        renderGalleryGrid();
+
+        // Autoplay reviews slider: every 7 seconds
+        setInterval(() => {
+          activeReviewIdx = (activeReviewIdx + 1) % CUSTOMER_REVIEWS.length;
+          renderReviews();
+        }, 7000);
+
+        // Convert Icons
+        lucide.createIcons();
+
+        // Setup Scroll Spy for navigation indicator
+        window.addEventListener('scroll', handleScrollSpy);
+      });
+
+      // --- TOAST NOTIFICATIONS ---
+      function triggerToast(text) {
+        const toast = document.getElementById('notification-toast');
+        const toastMsg = document.getElementById('notification-toast-msg');
+        toastMsg.textContent = text;
+        
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+          toast.classList.remove('translate-y-0', 'opacity-100');
+          toast.classList.add('translate-y-24', 'opacity-0');
+        }, 2200);
+      }
+
+      // --- SCROLL SPY Nav ---
+      function handleScrollSpy() {
+        const sections = ['home', 'menu', 'offers', 'about', 'contact'];
+        const scrollPosition = window.scrollY + 180;
+
+        for (const sec of sections) {
+          const el = document.getElementById(sec);
+          if (el) {
+            const top = el.offsetTop;
+            const h = el.offsetHeight;
+            if (scrollPosition >= top && scrollPosition < top + h) {
+              sections.forEach(s => {
+                const nav = document.getElementById(`nav-${s}`);
+                if (nav) {
+                  if (s === sec) {
+                    nav.classList.add('text-brand-red', 'font-bold');
+                  } else {
+                    nav.classList.remove('text-brand-red', 'font-bold');
+                  }
+                }
+              });
+              break;
+            }
+          }
+        }
+      }
+
+      // --- RENDER CATEGORY BUTTONS ---
+      function renderCategories() {
+        const cats = ['All', 'Steak', 'Burgers', 'Salads', 'Pizza', 'Pasta', 'Desserts', 'Drinks'];
+        const container = document.getElementById('categories-tabs');
+        container.innerHTML = cats.map(cat => {
+          const isSel = cat === activeCategory;
+          return `
+            <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wider transition-all cursor-pointer whitespace-nowrap ${
+              isSel 
+                ? 'bg-brand-red text-white font-bold shadow-md' 
+                : 'bg-slate-100 hover:bg-slate-200 text-brand-gray'
+            }">
+              ${cat}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function setCategory(cat) {
+        activeCategory = cat;
+        renderCategories();
+        renderMenuGrid();
+      }
+
+      // --- DIETARY FILTERS ---
+      function toggleDietaryFilter(prop) {
+        healthFilters[prop] = !healthFilters[prop];
+        renderMenuGrid();
+      }
+
+      // --- SEARCH EVENT ---
+      function handleMenuSearch() {
+        menuSearch = document.getElementById('menu-search-input').value.toLowerCase();
+        renderMenuGrid();
+      }
+
+      // --- RENDER PRODUCTS GRID ---
+      function renderMenuGrid() {
+        const grid = document.getElementById('menu-grid');
+        
+        let items = MENU_ITEMS;
+
+        // Apply Category
+        if (activeCategory !== 'All') {
+          items = items.filter(it => it.category === activeCategory);
+        }
+
+        // Apply Search
+        if (menuSearch) {
+          items = items.filter(it => 
+            it.name.toLowerCase().includes(menuSearch) || 
+            it.description.toLowerCase().includes(menuSearch)
+          );
+        }
+
+        // Apply health metrics checkboxes
+        if (healthFilters.isVegetarian) {
+          items = items.filter(it => it.tags.isVegetarian);
+        }
+        if (healthFilters.isSpicy) {
+          items = items.filter(it => it.tags.isSpicy);
+        }
+        if (healthFilters.isChefSpecial) {
+          items = items.filter(it => it.tags.isChefSpecial);
+        }
+
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full py-12 text-center text-slate-400 space-y-2">
+              <i data-lucide="info" class="w-8 h-8 text-neutral-300 mx-auto"></i>
+              <p class="text-xs">No matching culinary dishes conform with current filters.</p>
+              <button onclick="resetAllFilters()" class="text-xs text-brand-red font-bold underline">Reset search parameters</button>
+            </div>
+          `;
+          lucide.createIcons();
+          return;
+        }
+
+        grid.innerHTML = items.map(it => {
+          let badgeHtml = '';
+          if (it.tags.isChefSpecial) {
+             badgeHtml = `<span class="bg-brand-gold text-white text-[8px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow">CHEF SEATED CHOICE</span>`;
+          } else if (it.tags.isPopular) {
+             badgeHtml = `<span class="bg-brand-charcoal text-white text-[8px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow">BEST SELLER</span>`;
+          } else if (it.tags.isSpicy) {
+             badgeHtml = `<span class="bg-red-600 text-white text-[8px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full shadow">SPICY 🌶️</span>`;
+          }
+
+          return `
+            <div class="group bg-white rounded-2xl border border-slate-100 p-5 space-y-4 hover:shadow-md transition-all text-left flex flex-col justify-between">
+              <div class="space-y-3">
+                <!-- Cover Image -->
+                <div class="h-44 rounded-xl overflow-hidden relative bg-slate-100">
+                  <img src="${it.image}" alt="${it.name}" class="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300">
+                  <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1">
+                    ${badgeHtml}
+                  </div>
+                  <div class="absolute bottom-2.5 right-2.5 bg-brand-charcoal/90 text-brand-gold font-mono font-bold text-[11px] px-2.5 py-1 rounded-md">
+                    $${it.price.toFixed(2)}
+                  </div>
+                </div>
+
+                <!-- Labels -->
+                <div class="space-y-1">
+                  <div class="flex justify-between items-start gap-2">
+                    <h3 class="font-bold text-sm text-brand-charcoal">${it.name}</h3>
+                    <div class="flex items-center gap-0.5 text-xs text-brand-gold shrink-0">
+                      <i data-lucide="star" class="w-3.5 h-3.5 fill-brand-gold text-brand-gold"></i>
+                      <span class="font-mono font-bold">${it.rating}</span>
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-brand-gray leading-relaxed line-clamp-2 font-light">${it.description}</p>
+                </div>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="pt-4 border-t border-slate-50 flex items-center justify-between mt-auto">
+                <span class="text-[9px] font-mono text-slate-400">🔥 ${it.calories} Cal &bull; ${it.prepTime}</span>
+                <div class="flex gap-1.5">
+                  <button onclick="openDetails('${it.id}')" class="p-1.5 px-3 rounded-lg border border-slate-200 text-brand-charcoal hover:bg-slate-50 transition-colors text-[10px] font-bold uppercase tracking-wider cursor-pointer">
+                    Adjust Options
+                  </button>
+                  <button onclick="quickAddToCart('${it.id}')" class="bg-brand-red hover:bg-brand-red-dark text-white p-2 rounded-lg transition-colors cursor-pointer" aria-label="Quick Add">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      function resetAllFilters() {
+        document.getElementById('menu-search-input').value = '';
+        menuSearch = '';
+        activeCategory = 'All';
+        healthFilters = { isVegetarian: false, isSpicy: false, isChefSpecial: false };
+        document.getElementById('check-veg').checked = false;
+        document.getElementById('check-spicy').checked = false;
+        document.getElementById('check-chef').checked = false;
+        renderCategories();
+        renderMenuGrid();
+      }
+
+      // --- PRODUCT DETAILS CONFIG POPUP ---
+      function openDetails(itemId) {
+        const item = MENU_ITEMS.find(it => it.id === itemId);
+        if (!item) return;
+
+        currentDetailItem = item;
+        currentDetailQty = 1;
+
+        document.getElementById('detail-img').src = item.image;
+        document.getElementById('detail-title').textContent = item.name;
+        document.getElementById('detail-category').textContent = item.category;
+        document.getElementById('detail-desc').textContent = item.description;
+        document.getElementById('detail-price').textContent = `$${item.price.toFixed(2)}`;
+        document.getElementById('detail-calories').textContent = item.calories;
+        document.getElementById('detail-prep').textContent = item.prepTime;
+        document.getElementById('detail-qty').textContent = '1';
+        document.getElementById('detail-instructions').value = '';
+
+        // Only show cook temperature selectors for Steak
+        const tempBox = document.getElementById('cook-temp-box');
+        if (item.category === 'Steak') {
+          tempBox.classList.remove('hidden');
+        } else {
+          tempBox.classList.add('hidden');
+        }
+
+        document.getElementById('details-modal').classList.remove('hidden');
+      }
+
+      function closeDetails() {
+        document.getElementById('details-modal').classList.add('hidden');
+        currentDetailItem = null;
+      }
+
+      function changeDetailQty(change) {
+        currentDetailQty = Math.max(1, currentDetailQty + change);
+        document.getElementById('detail-qty').textContent = currentDetailQty;
+      }
+
+      // --- ADD TO CART ACTIONS ---
+      function quickAddToCart(itemId) {
+        const item = MENU_ITEMS.find(it => it.id === itemId);
+        if (!item) return;
+
+        // Add 1 with default options
+        commitAddToCart(item, 1, 'Regular', 'Ordered via quick menu add.');
+        triggerToast(`🍔 Added ${item.name} to order list!`);
+      }
+
+      function addCurrentItemToCart() {
+        if (!currentDetailItem) return;
+
+        let option = 'Regular';
+        if (currentDetailItem.category === 'Steak') {
+          const checkeds = document.getElementsByName('cook-temp');
+          for (let radio of checkeds) {
+            if (radio.checked) {
+              option = radio.value;
+            }
+          }
+        }
+
+        const instr = document.getElementById('detail-instructions').value || 'None';
+        commitAddToCart(currentDetailItem, currentDetailQty, option, instr);
+        
+        triggerToast(`🛒 Added ${currentDetailQty}x ${currentDetailItem.name} to order!`);
+        closeDetails();
+        toggleCart(true); // Open the drawer as instant feedback
+      }
+
+      function commitAddToCart(item, qty, option, instructions) {
+        // Check duplicate with exact match option
+        const dupIdx = cart.findIndex(it => it.item.id === item.id && it.option === option);
+        if (dupIdx > -1) {
+          cart[dupIdx].qty += qty;
+          cart[dupIdx].instructions = instructions;
+        } else {
+          cart.push({
+            id: 'cart-line-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
+            item,
+            qty,
+            option,
+            instructions
+          });
+        }
+        
+        localStorage.setItem('red_hearth_static_cart', JSON.stringify(cart));
+        renderCartBadge();
+        renderCartDrawerItems();
+      }
+
+      function changeCartQty(lineId, change) {
+        const idx = cart.findIndex(it => it.id === lineId);
+        if (idx > -1) {
+          cart[idx].qty = Math.max(1, cart[idx].qty + change);
+          localStorage.setItem('red_hearth_static_cart', JSON.stringify(cart));
+          renderCartBadge();
+          renderCartDrawerItems();
+        }
+      }
+
+      function removeCartItem(lineId) {
+        cart = cart.filter(it => it.id !== lineId);
+        localStorage.setItem('red_hearth_static_cart', JSON.stringify(cart));
+        renderCartBadge();
+        renderCartDrawerItems();
+        triggerToast('❌ Removed item from order.');
+      }
+
+      function renderCartBadge() {
+        const badge = document.getElementById('cart-badge');
+        const count = cart.reduce((acc, it) => acc + it.qty, 0);
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function toggleCart(open) {
+        const drawer = document.getElementById('cart-drawer');
+        if (open) {
+          renderCartDrawerItems();
+          drawer.classList.remove('hidden');
+        } else {
+          drawer.classList.add('hidden');
+        }
+      }
+
+      // --- RENDER DRAWER ITEMS ---
+      function renderCartDrawerItems() {
+        const container = document.getElementById('cart-items-container');
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="py-16 text-center text-slate-400 space-y-3">
+              <div class="flex justify-center"><i data-lucide="shopping-basket" class="w-10 h-10 text-slate-300"></i></div>
+              <p class="text-xs">Your dining cart is completely empty.</p>
+              <a href="#menu" onclick="toggleCart(false)" class="text-xs font-bold text-brand-red underline block">Continue exploring menu</a>
+            </div>
+          `;
+          lucide.createIcons();
+          updateCartCalculations(0);
+          return;
+        }
+
+        container.innerHTML = cart.map(line => {
+          return `
+            <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl space-y-2 relative text-left">
+              <button onclick="removeCartItem('${line.id}')" class="absolute top-2.5 right-2.5 text-slate-400 hover:text-brand-red" aria-label="Delete line"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              
+              <div class="flex gap-3 items-start">
+                <img src="${line.item.image}" alt="${line.item.name}" class="w-12 h-12 rounded-lg object-cover bg-slate-200">
+                <div class="space-y-0.5 max-w-[70%]">
+                  <h4 class="font-bold text-xs text-brand-charcoal truncate">${line.item.name}</h4>
+                  <span class="bg-brand-gold-light text-brand-gold-dark text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded block w-fit">Option: ${line.option}</span>
+                  ${line.instructions && line.instructions !== 'None' ? `<p class="text-[9px] text-[#64748b] leading-tight truncate italic">"${line.instructions}"</p>` : ''}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-200/50 text-xs">
+                <span class="font-mono font-bold text-brand-red">$${(line.item.price * line.qty).toFixed(2)}</span>
+                
+                <div class="flex items-center border border-slate-200 bg-white rounded-lg overflow-hidden shrink-0">
+                  <button onclick="changeCartQty('${line.id}', -1)" class="p-1 px-2.5 bg-white hover:bg-slate-50 text-slate-400 font-bold">-</button>
+                  <span class="px-2 font-mono text-center font-semibold text-[11px] min-w-[1rem]">${line.qty}</span>
+                  <button onclick="changeCartQty('${line.id}', 1)" class="p-1 px-2.5 bg-white hover:bg-slate-50 text-slate-400 font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+
+        const sub = cart.reduce((acc, it) => acc + (it.item.price * it.qty), 0);
+        updateCartCalculations(sub);
+      }
+
+      function updateCartCalculations(subtotal) {
+        let discAmount = 0;
+        const discountRow = document.getElementById('cart-math-discount-row');
+        
+        if (appliedPromo && subtotal > 0) {
+          discAmount = subtotal * appliedPromo.percent;
+          discountRow.classList.remove('hidden');
+          document.getElementById('cart-math-disc').textContent = `-$${discAmount.toFixed(2)}`;
+        } else {
+          discountRow.classList.add('hidden');
+        }
+
+        const activeSub = Math.max(0, subtotal - discAmount);
+        const tax = activeSub * 0.0825;
+        const packaging = subtotal > 0 ? 2.50 : 0.00;
+        const overall = activeSub + tax + packaging;
+
+        document.getElementById('cart-math-sub').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('cart-math-tax').textContent = `$${tax.toFixed(2)}`;
+        document.getElementById('cart-math-fee').textContent = `$${packaging.toFixed(2)}`;
+        document.getElementById('cart-math-total').textContent = `$${overall.toFixed(2)}`;
+      }
+
+      // --- REDEEM PROMO CODES ---
+      function applyPromoCode(codeOverride = '') {
+        const input = document.getElementById('promo-code-input');
+        const code = (codeOverride || input.value).trim().toUpperCase();
+        const statusBox = document.getElementById('promo-status');
+
+        if (!code) {
+          statusBox.classList.add('hidden');
+          return;
+        }
+
+        if (code === 'HAPPYHOUR25') {
+          appliedPromo = { code, percent: 0.25 };
+          statusBox.className = "text-[10px] font-bold text-right text-green-600 block";
+          statusBox.textContent = "✓ Code Saved! 25% discount successfully calculated!";
+          triggerToast('🎉 Code HAPPYHOUR25 successfully verified! Saving 25%!');
+        } else if (code === 'STEAKOUT79') {
+          appliedPromo = { code, percent: 0.15 }; // 15% Date special static coupon
+          statusBox.className = "text-[10px] font-bold text-right text-green-600 block";
+          statusBox.textContent = "✓ Date combo matching! 15% off applied!";
+          triggerToast('🎉 Code STEAKOUT79 verified! Date combo registered!');
+        } else if (code === 'FAMILYFEAST') {
+          appliedPromo = { code, percent: 0.20 };
+          statusBox.className = "text-[10px] font-bold text-right text-green-600 block";
+          statusBox.textContent = "✓ Family Combo accepted: 20% off!";
+          triggerToast('🎉 Code FAMILYFEAST matched 20% savings!');
+        } else {
+          statusBox.className = "text-[10px] font-bold text-right text-brand-red block";
+          statusBox.textContent = "✗ This coupon code is expired or invalid.";
+          appliedPromo = null;
+          triggerToast('⚠️ Invalid coupon code.');
+        }
+
+        const sub = cart.reduce((acc, it) => acc + (it.item.price * it.qty), 0);
+        updateCartCalculations(sub);
+      }
+
+      // --- CHECKOUT SUBMISSION ---
+      function processCheckout() {
+        if (cart.length === 0) {
+          triggerToast('⚠️ Your shopping cart is empty.');
+          return;
+        }
+
+        // Animated confirmation view injection directly in cart drawer container
+        const container = document.getElementById('cart-items-container');
+        const count = cart.reduce((acc, it) => acc + it.qty, 0);
+        
+        let checkedType = 'Curbside Pick-up';
+        const modes = document.getElementsByName('order-mode');
+        for (let r of modes) {
+          if (r.checked) {
+              if (r.value === 'Delivery') checkedType = 'Home Messenger Delivery';
+          }
+        }
+
+        container.innerHTML = `
+          <div class="py-8 text-center text-brand-charcoal space-y-5 animate-scale-up text-left px-2">
+            <div class="h-14 w-14 bg-green-500 rounded-full flex items-center justify-center text-white mx-auto shadow-sm">
+              <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            
+            <div class="space-y-1.5 text-center">
+              <h3 class="text-base font-extrabold text-brand-charcoal uppercase tracking-tight">Order Searing & Preparation Started!</h3>
+              <p class="text-neutral-400 text-xs font-light">Seared wood-fire grills are preparing your gourmet items.</p>
+            </div>
+
+            <div class="bg-brand-cream border border-slate-150 p-4 rounded-2xl text-xs space-y-3 font-mono">
+              <div class="border-b border-slate-200 pb-2">
+                <span class="text-[9px] text-[#64748b] block font-bold leading-none">ORDER IDENTIFICATION</span>
+                <strong class="text-brand-charcoal">#SSH-8029-TX</strong>
+              </div>
+              <div class="space-y-1 text-[#64748b]">
+                <div class="flex justify-between"><span>Method:</span><strong class="text-brand-charcoal">${checkedType}</strong></div>
+                <div class="flex justify-between"><span>Cart Size:</span><strong class="text-brand-charcoal">${count} items</strong></div>
+                <div class="flex justify-between"><span>Estimate prep:</span><strong class="text-brand-red font-bold">12 minutes remaining</strong></div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-center text-xs">
+              <p class="text-neutral-400 font-light text-[11px]">Hold ticket code to match seared casting numbers at Downtown Austin drive-thru loop or hand over code to courier arriving at doorstep.</p>
+              <button onclick="clearCompletedCheckout()" class="w-full py-3 bg-brand-charcoal hover:bg-brand-charcoal-light text-white font-bold uppercase rounded-xl transition-all cursor-pointer">
+                CONTINUE EXPLORING TAVERN
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+
+        // Wipe Cart
+        cart = [];
+        localStorage.removeItem('red_hearth_static_cart');
+        renderCartBadge();
+      }
+
+      function clearCompletedCheckout() {
+        toggleCart(false);
+        appliedPromo = null;
+        document.getElementById('promo-code-input').value = '';
+        document.getElementById('promo-status').classList.add('hidden');
+      }
+
+      // --- LIMITED COONS / SPECIAL OFFERS TRIGGER ---
+      function renderOffers() {
+        const grid = document.getElementById('offers-grid');
+        grid.innerHTML = SPECIAL_OFFERS.map(off => {
+          return `
+            <div class="group bg-[#1e293b] rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between text-left h-76 shadow relative">
+              <div class="absolute inset-0 z-0">
+                <img src="${off.bgImage}" alt="${off.title}" class="w-full h-full object-cover opacity-15 group-hover:scale-103 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-[#0f172a]/70 to-transparent"></div>
+              </div>
+
+              <div class="p-5 space-y-4 relative z-10">
+                <div class="flex justify-between items-center">
+                  <span class="bg-brand-gold text-white text-[8px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">${off.badge}</span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <span class="text-brand-red font-mono text-[10px] font-extrabold uppercase tracking-wider block">${off.discount}</span>
+                  <h3 class="font-bold text-sm text-white">${off.title}</h3>
+                  <p class="text-[11px] text-neutral-400 font-light leading-normal leading-relaxed text-slate-300 line-clamp-2">${off.description}</p>
+                </div>
+              </div>
+
+              <div class="p-5 border-t border-slate-800/80 bg-[#0f172a]/95 relative z-10 flex items-center justify-between">
+                <div>
+                  <span class="text-[8px] text-neutral-500 uppercase block tracking-wider font-bold">Copy Coupon Code</span>
+                  <span class="font-mono text-xs font-extrabold text-white text-brand-gold">${off.code}</span>
+                </div>
+                <button onclick="handleCodeSelection('${off.code}')" class="p-2 py-1.5 rounded-lg bg-brand-red hover:bg-brand-red-dark text-white text-[10px] uppercase font-bold tracking-wider cursor-pointer">
+                  Claim coupon +
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function handleCodeSelection(code) {
+        // Copy to clipboard
+        navigator.clipboard.writeText(code).then(() => {
+          triggerToast(`📋 Copied code ${code} to clipboard!`);
+        }).catch(() => {
+          triggerToast(`📋 Clipboard blocked. Use code: ${code}`);
+        });
+
+        // Trigger in Cart Drawer Code field!
+        toggleCart(true);
+        document.getElementById('promo-code-input').value = code;
+        applyPromoCode(code);
+      }
+
+      // --- NEWSLETTER INTEGRATION ---
+      function handleNewsletter(event) {
+        event.preventDefault();
+        const box = document.getElementById('newsletter-channel');
+        box.innerHTML = `
+          <div class="w-full py-2 text-center text-white space-y-2 animate-scale-up col-span-full">
+            <span class="text-brand-gold font-mono text-xs font-bold uppercase tracking-[0.2em] block">WELCOME TO COOPER CLUB RESERVES</span>
+            <h3 class="text-lg font-bold">✓ Inbox confirmation dispatched successfully!</h3>
+            <p class="text-xs text-neutral-300 font-light">Verified welcome gift with active 15% discount slip is awaiting your reading.</p>
+          </div>
+        `;
+      }
+
+      // --- VIP TABLE RESERVING TICKETS SYSTEM ---
+      function openBooking() {
+        document.getElementById('booking-modal').classList.remove('hidden');
+      }
+
+      function closeBooking() {
+        document.getElementById('booking-modal').classList.add('hidden');
+      }
+
+      function submitBooking(event) {
+        event.preventDefault();
+        const form = document.getElementById('booking-form');
+        const formData = new FormData(form);
+
+        // Capture inputs
+        const guests = formData.get('guests');
+        const date = formData.get('date');
+        const time = formData.get('time');
+        const name = formData.get('name');
+        const phone = formData.get('phone');
+        const email = formData.get('email');
+        const notes = formData.get('notes') || 'None';
+
+        // Animate with ticket breakdown success state
+        const modalContent = document.getElementById('booking-modal').querySelector('.relative');
+        modalContent.innerHTML = `
+          <button onclick="closeBooking()" class="absolute top-4 right-4 p-2 bg-white/85 rounded-full border border-slate-100 text-brand-charcoal shadow-sm hover:bg-slate-100 cursor-pointer z-10"><i data-lucide="x" class="w-4 h-4"></i></button>
+          
+          <div class="p-6 text-center space-y-5 animate-scale-up bg-[#f8fafc] text-left rounded-3xl">
+            <div class="h-12 w-12 bg-green-500 rounded-full flex items-center justify-center text-white mx-auto shadow-sm">
+              <i data-lucide="check" class="w-7 h-7"></i>
+            </div>
+            
+            <div class="space-y-1 text-center">
+              <span class="text-brand-gold text-[9px] uppercase font-bold tracking-[0.2em] block">HOSPITALITY CONFIRMATION</span>
+              <h3 class="text-base font-extrabold text-brand-charcoal uppercase leading-tight">Digital Seating Ticket Registered</h3>
+            </div>
+
+            <!-- Virtual Ticket Graphics -->
+            <div class="bg-white border-2 border-dashed border-slate-200 p-5 rounded-2xl relative shadow-sm text-xs space-y-4">
+              <!-- Side stamp checks -->
+              <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-5 h-5 bg-[#f8fafc] rounded-full border-r border-dashed border-slate-200"></div>
+              <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-5 h-5 bg-[#f8fafc] rounded-full border-l border-dashed border-slate-200"></div>
+
+              <div class="flex justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <span class="text-[8px] text-[#64748b] uppercase block">Host Segment</span>
+                  <strong class="text-brand-charcoal text-xs">SIZZLE & STOKE AUSTIN</strong>
+                </div>
+                <div class="text-right">
+                  <span class="text-[8px] text-[#64748b] uppercase block">Reserved Code</span>
+                  <strong class="text-brand-red font-mono text-xs">#TKT-990-TX</strong>
+                </div>
+              </div>
+
+              <!-- Details grid -->
+              <div class="grid grid-cols-2 gap-3 text-slate-500">
+                <div><span>Reserve Guest:</span><strong class="text-brand-charcoal block">${name}</strong></div>
+                <div><span>Hearth Seats:</span><strong class="text-brand-charcoal block">${guests} Assigned</strong></div>
+                <div><span>Date requested:</span><strong class="text-brand-charcoal block">${date}</strong></div>
+                <div><span>Timings slot:</span><strong class="text-brand-red block font-bold">${time} SHARP</strong></div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-slate-100 shrink-0 rounded flex items-center justify-center font-mono font-extrabold text-[#64748b] tracking-tighter border border-slate-200 text-[10px]">QR SLOT</div>
+                <div class="text-[9px] text-[#64748b] leading-tight">Verified table-locking system. Free cancellation up to 2 hours before schedule. Email slip mailed to: <strong class="text-brand-charcoal text-[9px] font-medium block">${email}</strong></div>
+              </div>
+            </div>
+
+            <!-- Ticket buttons actions -->
+            <div class="space-y-2 text-center text-xs">
+              <button onclick="triggerToast('📅 Added seating ticket to verified Google Calendar!')" class="w-full py-3 bg-brand-charcoal hover:bg-brand-charcoal-light text-white font-semibold rounded-xl inline-flex items-center justify-center gap-1.5 cursor-pointer uppercase text-[10px] tracking-wider">
+                <i data-lucide="plus" class="w-4 h-4 text-brand-gold"></i> ADD TO MY GOOGLE CALENDAR
+              </button>
+              <button onclick="closeBooking()" class="w-full py-2 text-brand-red hover:underline font-bold">
+                Finish & Close Board
+              </button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+      }
+
+      // --- RENDER REVIEWS SLIDERS ---
+      function renderReviews() {
+        const wrapper = document.getElementById('reviews-slider-box');
+        const rev = CUSTOMER_REVIEWS[activeReviewIdx];
+        if (!rev) return;
+
+        wrapper.innerHTML = `
+          <div class="space-y-4 animate-scale-up text-left">
+            <div class="flex items-center justify-between">
+              <div class="flex text-brand-gold">
+                <i data-lucide="star" class="w-4.5 h-4.5 fill-brand-gold text-brand-gold"></i>
+                <i data-lucide="star" class="w-4.5 h-4.5 fill-brand-gold text-brand-gold"></i>
+                <i data-lucide="star" class="w-4.5 h-4.5 fill-brand-gold text-brand-gold"></i>
+                <i data-lucide="star" class="w-4.5 h-4.5 fill-brand-gold text-brand-gold"></i>
+                <i data-lucide="star" class="w-4.5 h-4.5 fill-brand-gold text-brand-gold"></i>
+              </div>
+              <span class="text-[9px] font-mono text-brand-gray uppercase">${rev.date}</span>
+            </div>
+
+            <p class="font-serif italic text-brand-charcoal text-sm leading-relaxed">&ldquo;${rev.text}&rdquo;</p>
+
+            <div class="inline-flex items-center gap-1.5 bg-brand-light px-3.5 py-1.5 rounded-xl border border-slate-100">
+              <span class="text-[8px] font-mono font-bold text-brand-gray uppercase">RECOMMENDED DISH:</span>
+              <span class="text-[9px] font-mono font-extrabold text-brand-red uppercase">${rev.dishName}</span>
+            </div>
+
+            <!-- Profile Info footer -->
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+              <div class="flex items-center gap-3">
+                <img src="${rev.avatar}" alt="${rev.author}" class="w-11 h-11 rounded-full object-cover border border-slate-200">
+                <div>
+                  <h4 class="font-bold text-xs text-brand-charcoal">${rev.author}</h4>
+                  <span class="text-[8px] font-mono text-brand-gray uppercase">${rev.city} RESIDENT</span>
+                </div>
+              </div>
+
+              <!-- Controls triggers manual slides -->
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="slideReview(-1)" class="p-2 rounded-lg bg-brand-light border border-slate-100 text-brand-charcoal hover:bg-slate-50 cursor-pointer" aria-label="Previous index"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+                <button onclick="slideReview(1)" class="p-2 rounded-lg bg-brand-light border border-slate-100 text-brand-charcoal hover:bg-slate-50 cursor-pointer" aria-label="Next index"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+      }
+
+      function slideReview(change) {
+        activeReviewIdx = activeReviewIdx + change;
+        if (activeReviewIdx < 0) {
+          activeReviewIdx = CUSTOMER_REVIEWS.length - 1;
+        } else if (activeReviewIdx >= CUSTOMER_REVIEWS.length) {
+          activeReviewIdx = 0;
+        }
+        renderReviews();
+      }
+
+      // --- GALLERY MASONRY LIGHTBOX ---
+      function renderGalleryTabs() {
+        const tabs = ['All', 'Food', 'Interior', 'Chef', 'Events'];
+        const container = document.getElementById('gallery-tabs');
+        container.innerHTML = tabs.map(tab => {
+          const isSel = tab === activeGalleryCat;
+          return `
+            <button onclick="setGalleryCategory('${tab}')" class="px-3.5 py-1.5 rounded-lg text-[11px] font-semibold tracking-wider transition-all cursor-pointer ${
+              isSel
+                ? 'bg-brand-red text-white font-bold shadow'
+                : 'bg-white hover:bg-slate-100 border border-slate-200/50 text-brand-gray'
+            }">
+              ${tab}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function setGalleryCategory(tab) {
+        activeGalleryCat = tab;
+        renderGalleryTabs();
+        renderGalleryGrid();
+      }
+
+      function renderGalleryGrid() {
+        const container = document.getElementById('gallery-grid');
+        let items = GALLERY_ITEMS;
+        if (activeGalleryCat !== 'All') {
+          items = items.filter(it => it.category === activeGalleryCat);
+        }
+
+        container.innerHTML = items.map(it => {
+          return `
+            <div onclick="toggleLightbox('${it.image}')" class="group bg-slate-50 rounded-2xl overflow-hidden border border-slate-150 relative h-64 shadow-xs cursor-pointer">
+              <img src="${it.image}" alt="${it.title}" class="w-full h-full object-cover group-hover:scale-104 transition-transform duration-500" loading="lazy">
+              <!-- Overlay display header -->
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-brand-charcoal/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-left">
+                <span class="bg-brand-gold text-white text-[8px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded self-start mb-1.5">${it.category}</span>
+                <h4 class="text-white text-xs font-bold leading-none truncate flex items-center justify-between">
+                  ${it.title}
+                  <i data-lucide="zoom-in" class="w-4 h-4 text-brand-gold"></i>
+                </h4>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      function toggleLightbox(imageSrc) {
+        const box = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        if (imageSrc) {
+          img.src = imageSrc;
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+          img.src = '';
+        }
+      }
+    </script>
+  </body>
+</html>
